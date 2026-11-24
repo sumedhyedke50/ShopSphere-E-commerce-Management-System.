@@ -15,67 +15,55 @@ import com.ShopSphere.config.RoleBasedLoginSuccessHandler;
 
 @Configuration
 public class SecurityConfig {
-	
+
 	@Autowired
 	private final RoleBasedLoginSuccessHandler successHandler;
 
 	public SecurityConfig(RoleBasedLoginSuccessHandler successHandler) {
-	    this.successHandler = successHandler;
+		this.successHandler = successHandler;
 	}
-	
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            AuthenticationProvider authenticationProvider) throws Exception {
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationProvider authenticationProvider)
+			throws Exception {
 
-        http
-            .authenticationProvider(authenticationProvider)
+		http.authenticationProvider(authenticationProvider)
 
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/", "/home", "/login", "/register",
-                    "/register-user",
-                    "/css/**", "/images/**", "/js/**"
-                ).permitAll()
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-                .requestMatchers("/customer/**").hasAnyRole("CUSTOMER")
-                .anyRequest().authenticated()
-            )
+				        .authorizeHttpRequests(auth -> auth
+						.requestMatchers("/", "/home", "/login", "/register", "/register-user", "/css/**", "/images/**",
+								"/js/**")
+						.permitAll()
 
-            .formLogin(form -> form
-            	    .loginPage("/login")
-            	    .loginProcessingUrl("/login-validation")
-            	    .usernameParameter("email")
-            	    .passwordParameter("password")
-            	    .successHandler(successHandler)
-            	    .permitAll()
-            	)
+						.requestMatchers("/admin/**").hasRole("ADMIN").requestMatchers("/customer/**")
+						.hasAnyRole("CUSTOMER").anyRequest().authenticated())
 
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/logout-success")
-                .permitAll()
-            );
+				        .formLogin(form -> form.loginPage("/login")
+						.loginProcessingUrl("/login-validation")
+						.usernameParameter("email")
+						.passwordParameter("password")
+						.successHandler(successHandler)
+						.permitAll())
 
-        return http.build();
-    }
+				        .logout(logout -> logout.logoutUrl("/logout")
+						.logoutSuccessUrl("/logout-success")
+						.permitAll());
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(12);
-    }
+		return http.build();
+	}
 
-    @Bean
-    public AuthenticationProvider authenticationProvider(
-            UserDetailsService userDetailsService,
-            PasswordEncoder passwordEncoder) {
+	@Bean
+	public PasswordEncoder passwordEncoder() {
+		return new BCryptPasswordEncoder(12);
+	}
 
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(userDetailsService);
+	@Bean
+	public AuthenticationProvider authenticationProvider(UserDetailsService userDetailsService,
+			PasswordEncoder passwordEncoder) {
 
-        provider.setPasswordEncoder(passwordEncoder);
+		DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
 
-        return provider;
-    }
+		provider.setPasswordEncoder(passwordEncoder);
+
+		return provider;
+	}
 }

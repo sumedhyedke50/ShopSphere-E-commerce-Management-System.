@@ -10,7 +10,7 @@ public class ShopSphereApplication {
 		SpringApplication.run(ShopSphereApplication.class, args);
 		 System.out.println(
 	                "ShopSphere Application Started Successfully!");
-	}
+	}	
 	
 	
 
