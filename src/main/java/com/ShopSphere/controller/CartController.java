@@ -3,7 +3,7 @@ package com.ShopSphere.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
-import com.ShopSphere.repository.CartService;
+import com.ShopSphere.service.CartService;
 
 @Controller
 public class CartController {

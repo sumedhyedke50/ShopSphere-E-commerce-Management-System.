@@ -23,30 +23,24 @@ import lombok.Setter;
 @Data
 public class User {
 
-	  @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    private Long userId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long userId;
 
-	    private String firstName;
-	    
-	    private String lastName;
+	private String firstName;
 
-	    @Column(nullable = false, unique = true)
-	    private String email;
+	private String lastName;
 
-	    @Column(nullable = false)
-	    private String password;
+	@Column(nullable = false, unique = true)
+	private String email;
 
-	    @ManyToMany
-	    @JoinTable(
-	        name = "user_roles",
-	        joinColumns = @JoinColumn(name = "userId"),
-	        inverseJoinColumns = @JoinColumn(name = "roleId")
-	    )
-	    private Set<Role> roles = new HashSet<>();
+	@Column(nullable = false)
+	private String password;
 
-	    @OneToMany(mappedBy = "user",
-	               cascade = CascadeType.ALL,
-	               orphanRemoval = true)
-	    private List<Address> addresses = new ArrayList<>();
-	}
+	@ManyToMany
+	@JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "userId"), inverseJoinColumns = @JoinColumn(name = "roleId"))
+	private Set<Role> roles = new HashSet<>();
+
+	@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+	private List<Address> addresses = new ArrayList<>();
+}

@@ -17,4 +17,16 @@ public class HomeController {
 	    return "logout";
 	}
 
+	@GetMapping("/products")
+	public String product()
+	{
+		return "products";
+	}
+	
+	@GetMapping("/categories")
+	public String categories()
+	{
+		return "categories";
+	}
+	
 }

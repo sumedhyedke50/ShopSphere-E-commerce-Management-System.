@@ -1,4 +1,6 @@
-package com.ShopSphere.repository;
+package com.ShopSphere.service;
+
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 

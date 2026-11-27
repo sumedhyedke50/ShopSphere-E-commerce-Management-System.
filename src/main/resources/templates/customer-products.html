@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere | Products</title>
+    <link rel="stylesheet" th:href="@{/css/products.css}">
+</head>
+
+<body>
+
+     <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">ShopSphere</div>
+
+        <nav>
+            <a th:href="@{/customer/dashboard}" class="active">Dashboard</a>
+            <a th:href="@{/customer/products}">Products</a>
+            <a th:href="@{/customer/categories}">Categories</a>
+            <a th:href="@{/customer/orders}">My Orders</a>
+            <a th:href="@{/customer/cart}">My Cart</a>
+            <a th:href="@{/customer/profile}">My Profile</a>
+        </nav>
+
+        <!-- Logout -->
+        <form th:action="@{/customer/logout}" method="post">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </header>
+
+
+<section class="section1">
+        <!-- Search and Sort -->
+        <div class="toolbar">
+
+            <form class="search-box" th:action="@{/customer/products}" method="get">
+                <input type="text"
+                       name="keyword"
+                       placeholder="Search products...">
+                <button type="submit">Search</button>
+            </form>
+
+            <select name="sort" class="sort-select">
+                <option value="">Sort Products</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+</section>
+  
+
+    <!-- Products Section -->
+    <section class="section">
+
+        <!-- Category Filters -->
+        <div class="category-filters">
+            <a th:href="@{/customer/products}" class="filter-btn active">All Products</a>
+            <a th:href="@{/customer/products}" class="filter-btn">Electronics</a>
+            <a th:href="@{/customer/products}" class="filter-btn">Fashion</a>
+            <a th:href="@{/customer/products}" class="filter-btn">Home & Living</a>
+            <a th:href="@{/customer/products}" class="filter-btn">Books</a>
+        </div>
+
+        <!-- Product Cards -->
+        <div class="product-container">
+
+            <div class="product-card">
+                <div class="product-image">💻</div>
+                <div class="product-info">
+                    <span class="product-category">Electronics</span>
+                    <h3>Laptop</h3>
+                    <p class="description">Powerful laptop for work and entertainment.</p>
+                    <p class="price">₹45,000</p>
+                    <a th:href="@{/customer/login}" class="product-btn">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🎧</div>
+                <div class="product-info">
+                    <span class="product-category">Electronics</span>
+                    <h3>Headphones</h3>
+                    <p class="description">Enjoy clear sound and comfortable listening.</p>
+                    <p class="price">₹2,000</p>
+                    <a th:href="@{/customer/login}" class="product-btn">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">⌚</div>
+                <div class="product-info">
+                    <span class="product-category">Electronics</span>
+                    <h3>Smart Watch</h3>
+                    <p class="description">A smart companion for your daily activities.</p>
+                    <p class="price">₹3,500</p>
+                    <a th:href="@{/customer/login}" class="product-btn">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">👕</div>
+                <div class="product-info">
+                    <span class="product-category">Fashion</span>
+                    <h3>Casual T-Shirt</h3>
+                    <p class="description">Comfortable everyday casual wear.</p>
+                    <p class="price">₹799</p>
+                    <a th:href="@{/customer/login}" class="product-btn">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <span class="product-category">Fashion</span>
+                    <h3>Sports Shoes</h3>
+                    <p class="description">Comfortable shoes for everyday activities.</p>
+                    <p class="price">₹1,999</p>
+                    <a th:href="@{/customer/login}" class="product-btn">View Product</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">📚</div>
+                <div class="product-info">
+                    <span class="product-category">Books</span>
+                    <h3>Programming Book</h3>
+                    <p class="description">Improve your programming knowledge and skills.</p>
+                    <p class="price">₹599</p>
+                    <a th:href="@{/customer/login}" class="product-btn">View Product</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <a href="#" class="page-btn active">1</a>
+            <a href="#" class="page-btn">2</a>
+            <a href="#" class="page-btn">3</a>
+            <a href="#" class="page-btn">Next →</a>
+        </div>
+
+    </section>
+
+    <!-- Benefits -->
+    <section class="section benefits">
+
+        <div class="benefit-card">
+            <div class="benefit-icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Convenient delivery for your shopping orders.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">🔒</div>
+            <h3>Secure Shopping</h3>
+            <p>Your account and shopping experience matter to us.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">⭐</div>
+            <h3>Quality Products</h3>
+            <p>Discover products across multiple categories.</p>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ShopSphere. All Rights Reserved.</p>
+        <p>Designed for a smarter shopping experience.</p>
+    </footer>
+
+</body>
+</html>

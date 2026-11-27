@@ -8,10 +8,7 @@ public class ShopSphereApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ShopSphereApplication.class, args);
-		 System.out.println(
-	                "ShopSphere Application Started Successfully!");
-	}	
-	
-	
+		System.out.println("ShopSphere Application Started Successfully!");
+	}
 
 }

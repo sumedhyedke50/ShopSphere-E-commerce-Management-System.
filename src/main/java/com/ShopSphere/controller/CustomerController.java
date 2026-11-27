@@ -10,4 +10,19 @@ public class CustomerController {
     public String customerDashboard() {
         return "customer-dashboard";
     }
+	
+	@GetMapping("/customer/products")
+    public String customerProducts() {
+        return "customer-products";
+    }
+	
+	@GetMapping("/customer/categories")
+    public String customerCategories() {
+        return "customer-categories";
+    }
+	
+	@GetMapping("/customer/logout")
+    public String customerLogout() {
+        return "logout";
+    }
 }

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopSphere | Categories</title>
+    <link rel="stylesheet" th:href="@{/css/categories.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">ShopSphere</div>
+
+        <nav>
+            <a th:href="@{/customer/dashboard}" class="active">Dashboard</a>
+            <a th:href="@{/customer/products}">Products</a>
+            <a th:href="@{/customer/categories}">Categories</a>
+            <a th:href="@{/customer/orders}">My Orders</a>
+            <a th:href="@{/customer/cart}">My Cart</a>
+            <a th:href="@{/customer/profile}">My Profile</a>
+        </nav>
+
+        <!-- Logout -->
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore Our <span>Categories.</span></h1>
+            <p>
+                Find exactly what you are looking for.
+                Explore our collections and discover products
+                that match your lifestyle.
+            </p>
+            <a th:href="@{/customer//products}" class="shop-btn">Explore Products</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+        <h2>Shop By Categories</h2>
+        <p class="section-description">
+            Explore our wide range of shopping categories.
+        </p>
+
+        <div class="category-container">
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">💻</div>
+                <h3>Electronics</h3>
+                <p>Discover laptops, mobiles and gadgets.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">👕</div>
+                <h3>Fashion</h3>
+                <p>Upgrade your style with trendy fashion.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">🏠</div>
+                <h3>Home & Living</h3>
+                <p>Make your home comfortable and beautiful.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Books</h3>
+                <p>Explore books for learning and entertainment.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Find equipment for your active lifestyle.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">💄</div>
+                <h3>Beauty</h3>
+                <p>Discover beauty and personal care products.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">🎧</div>
+                <h3>Accessories</h3>
+                <p>Complete your look with useful accessories.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+            <a th:href="@{/customer//products}" class="category-card">
+                <div class="category-icon">🧸</div>
+                <h3>Toys</h3>
+                <p>Discover fun products for every age.</p>
+                <span class="category-link">Explore Category →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section benefits">
+        <div class="benefit-card">
+            <div class="category-icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Convenient delivery for your shopping orders.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="category-icon">🔒</div>
+            <h3>Secure Shopping</h3>
+            <p>Your account and shopping experience matter to us.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="category-icon">⭐</div>
+            <h3>Quality Products</h3>
+            <p>Discover products across multiple categories.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ShopSphere. All Rights Reserved.</p>
+        <p>Designed for a smarter shopping experience.</p>
+    </footer>
+
+</body>
+</html>

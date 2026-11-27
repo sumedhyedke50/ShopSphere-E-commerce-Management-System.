@@ -25,6 +25,7 @@ public class Product {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long productId;
 
+	@Column(nullable = false)
 	private String productName;
 
 	private String productDescription;
