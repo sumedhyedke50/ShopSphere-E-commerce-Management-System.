@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+	<!-- File Appender -->
+	<appender name="FILE_SOUT" class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+		<!-- Active Log File -->
+		<file>logs/app.log</file>
+
+		<!-- Rolling Policy -->
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+
+			<!-- Archive File Name -->
+			<fileNamePattern>
+				logs/app-%d{yyyy-MM-dd}.log
+			</fileNamePattern>
+
+			<!-- Keep 30 Days History -->
+			<maxHistory>30</maxHistory>
+
+		</rollingPolicy>
+
+		<!-- Log Format -->
+		<encoder>
+			<pattern> %d %-5level %logger - %msg%n%n</pattern>
+		</encoder>
+
+	</appender>
+
+
+
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern> %d{dd/L/YYYY hh:mm:ss: a} %-5level %logger - %msg%n%n
+			</pattern>
+		</encoder>
+	</appender>
+
+	<!-- Root Logger -->
+	<root level="INFO">
+		<appender-ref ref="FILE_SOUT" />
+	</root>
+
+	<root level="INFO">
+		<appender-ref ref="STDOUT" />
+	</root>
+
+
+</configuration>
