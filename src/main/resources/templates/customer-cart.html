@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | ShopSphere</title>
+    <link rel="stylesheet" th:href="@{/css/customer-cart.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">ShopSphere</div>
+
+    <ul class="nav-links">
+        <li><a th:href="@{/customer/dashboard}">Home</a></li>
+        <li><a th:href="@{/customer/products}">Products</a></li>
+        <li><a th:href="@{/customer/categories}">Categories</a></li>
+        <li><a th:href="@{/customer/orders}">My Orders</a></li>
+        <li><a class="active" th:href="@{/customer/cart}">My Cart</a></li>
+        <li><a th:href="@{/customer/profile}">My Profile</a></li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</nav>
+
+<!-- Hero Section -->
+<section class="cart-hero">
+    <h1>My Shopping Cart</h1>
+    <p>Review your selected products before placing your order.</p>
+</section>
+
+<!-- Cart Section -->
+<main class="cart-container">
+
+    <div class="cart-left">
+
+        <div class="cart-heading">
+            <h2>Shopping Cart</h2>
+            <span th:text="${cartItems != null ? cartItems.size() + ' Items' : '0 Items'}">
+                0 Items
+            </span>
+        </div>
+
+        <!-- Cart Products -->
+        <div th:if="${cartItems != null and !cartItems.isEmpty()}">
+
+            <div class="cart-item" th:each="item : ${cartItems}">
+
+                <div class="product-image">
+                    <img th:src="${item.product.imageUrl}"
+                         alt="Product Image">
+                </div>
+
+                <div class="product-details">
+                    <h3 th:text="${item.product.name}">Product Name</h3>
+
+                    <p class="product-category"
+                       th:text="${item.product.category.name}">
+                        Category
+                    </p>
+
+                    <p class="product-price">
+                        ₹<span th:text="${item.product.price}">0.00</span>
+                    </p>
+
+                    <form th:action="@{/customer/cart/update}" method="post"
+                          class="quantity-form">
+
+                        <input type="hidden" name="cartItemId"
+                               th:value="${item.id}">
+
+                        <label>Quantity:</label>
+
+                        <input type="number" name="quantity"
+                               th:value="${item.quantity}"
+                               min="1" max="99" required>
+
+                        <button type="submit" class="update-btn">
+                            Update
+                        </button>
+                    </form>
+                </div>
+
+                <div class="item-right">
+                    <p class="item-total">
+                        ₹<span th:text="${item.product.price * item.quantity}">
+                            0.00
+                        </span>
+                    </p>
+
+                    <form th:action="@{/customer/cart/remove}" method="post">
+                        <input type="hidden" name="cartItemId"
+                               th:value="${item.id}">
+
+                        <button type="submit" class="remove-btn">
+                            Remove
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Empty Cart -->
+        <div class="empty-cart"
+             th:if="${cartItems == null or cartItems.isEmpty()}">
+
+            <div class="empty-icon">🛒</div>
+            <h2>Your Cart is Empty!</h2>
+            <p>You haven't added any products to your cart yet.</p>
+
+            <a th:href="@{/customer/products}" class="shop-btn">
+                Continue Shopping
+            </a>
+        </div>
+
+        <div class="continue-shopping"
+             th:if="${cartItems != null and !cartItems.isEmpty()}">
+
+            <a th:href="@{/customer/products}">
+                ← Continue Shopping
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Order Summary -->
+    <aside class="cart-summary"
+           th:if="${cartItems != null and !cartItems.isEmpty()}">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>
+                ₹<span th:text="${subtotal}">0.00</span>
+            </span>
+        </div>
+
+        <div class="summary-row">
+            <span>Shipping</span>
+            <span>
+                <span th:if="${shippingCharge == 0}">FREE</span>
+                <span th:unless="${shippingCharge == 0}">
+                    ₹<span th:text="${shippingCharge}">0.00</span>
+                </span>
+            </span>
+        </div>
+
+        <div class="summary-row">
+            <span>Discount</span>
+            <span class="discount">
+                - ₹<span th:text="${discount != null ? discount : 0}">
+                    0.00
+                </span>
+            </span>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+            <span>Total Amount</span>
+            <strong>
+                ₹<span th:text="${totalAmount}">0.00</span>
+            </strong>
+        </div>
+
+        <form th:action="@{/customer/checkout}" method="get">
+            <button type="submit" class="checkout-btn">
+                Proceed to Checkout →
+            </button>
+        </form>
+
+        <div class="secure-checkout">
+            <span>🔒</span>
+            Secure Checkout
+        </div>
+
+        <div class="payment-info">
+            <p>We accept secure online payments.</p>
+            <div class="payment-methods">
+                <span>VISA</span>
+                <span>Mastercard</span>
+                <span>UPI</span>
+                <span>RUPAY</span>
+            </div>
+        </div>
+
+    </aside>
+
+</main>
+
+<!-- Benefits -->
+<section class="benefits">
+    <div class="benefit">
+        <span>🚚</span>
+        <h3>Free Delivery</h3>
+        <p>On eligible orders</p>
+    </div>
+
+    <div class="benefit">
+        <span>🔒</span>
+        <h3>Secure Payment</h3>
+        <p>Your transactions are safe</p>
+    </div>
+
+    <div class="benefit">
+        <span>↩️</span>
+        <h3>Easy Returns</h3>
+        <p>Hassle-free return policy</p>
+    </div>
+
+    <div class="benefit">
+        <span>🎧</span>
+        <h3>Customer Support</h3>
+        <p>We're here to help</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <h3>ShopSphere</h3>
+    <p>Your one-stop destination for online shopping.</p>
+    <p>© 2026 ShopSphere. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

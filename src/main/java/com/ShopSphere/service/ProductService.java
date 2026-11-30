@@ -13,9 +13,9 @@ import com.ShopSphere.repository.ProductRepository;
 public class ProductService {
 
 	@Autowired
-	private  ProductRepository productRepository;
+	private static ProductRepository productRepository;
 
-	public  List<Product> getAllProducts() {
+	public static List<Product> getAllProducts() {
 
 		return productRepository.findAll();
 
@@ -34,5 +34,7 @@ public class ProductService {
 	public Product findProductByProductId(long id) {
 		return productRepository.findProductByProductId(id);
 	}
+
+
 
 }

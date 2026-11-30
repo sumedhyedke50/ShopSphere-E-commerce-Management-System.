@@ -16,7 +16,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
 	List<Product> findByStockQuantityGreaterThan(int quantity);
 
-	Product findProductByProductId(long id);
-	
+	Product findProductByProductId(long id);	
 
 }

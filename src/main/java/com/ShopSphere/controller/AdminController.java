@@ -60,5 +60,21 @@ public class AdminController {
 	
 
 	
+	@GetMapping("/products-management")
+	public String adminProducts()
+	{
+		return "admin-product-management";
+	}
 	
+	@GetMapping("/category-management")
+	public String adminCategory()
+	{
+		return "admin-category-management";
+	}
+	
+	@GetMapping("/customer-management")
+	public String adminCustomer()
+	{
+		return "admin-customer-management";
+	}
 }

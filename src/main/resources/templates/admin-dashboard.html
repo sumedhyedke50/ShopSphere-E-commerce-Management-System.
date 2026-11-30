@@ -13,32 +13,47 @@
 
 <body>
 
-    <!-- Sidebar -->
+   <!-- Sidebar -->
     <aside class="sidebar">
 
-        <div class="logo">
-            <span>Shop</span>Sphere
-        </div>
+        <div class="logo">ShopSphere</div>
+        <p class="admin-label">ADMIN PANEL</p>
 
-        <p class="menu-title">MAIN MENU</p>
+        <ul class="sidebar-menu">
 
-        <nav>
-            <a th:href="@{/admin/dashboard}" class="active">▦ Dashboard</a>
-            <a th:href="@{/admin/products}">▣ Products</a>
-            <a th:href="@{/admin/categories}">▤ Categories</a>
-            <a th:href="@{/admin/customers}">♙ Customers</a>
-            <a th:href="@{/admin/orders}">▧ Orders</a>
-        </nav>
+            <li>
+                <a th:href="@{/admin/dashboard}">📊 Dashboard</a>
+            </li>
 
-        <div class="sidebar-bottom">
-            <p class="menu-title">ACCOUNT</p>
+            <li>
+                <a class="active" th:href="@{/admin/products-management}">
+                    📦 Products
+                </a>
+            </li>
 
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="logout-btn">
-                    ↪ Logout
-                </button>
-            </form>
-        </div>
+            <li>
+                <a th:href="@{/admin/category-management}">📁 Categories</a>
+            </li>
+
+            <li>
+                <a th:href="@{/admin/orders}">🛒 Orders</a>
+            </li>
+
+            <li>
+                <a th:href="@{/admin/customer-management}">👥 Customers</a>
+            </li>
+
+            <li>
+                <a th:href="@{/admin/reports}">📈 Reports</a>
+            </li>
+
+        </ul>
+
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="logout-btn">
+                ↪ Logout
+            </button>
+        </form>
 
     </aside>
 
@@ -93,7 +108,7 @@
                     <div class="card-icon purple">▣</div>
                     <h3>Product Management</h3>
                     <p>Add, update, delete and manage store products.</p>
-                    <a th:href="@{/admin/products}" class="card-link">
+                    <a th:href="@{/admin/products-management}" class="card-link">
                         Manage Products →
                     </a>
                 </div>
@@ -102,7 +117,7 @@
                     <div class="card-icon orange">▤</div>
                     <h3>Category Management</h3>
                     <p>Create and organize your product categories.</p>
-                    <a th:href="@{/admin/categories}" class="card-link">
+                    <a th:href="@{/admin/category-management}" class="card-link">
                         Manage Categories →
                     </a>
                 </div>
@@ -111,7 +126,7 @@
                     <div class="card-icon green">♙</div>
                     <h3>Customer Management</h3>
                     <p>View and manage registered customers.</p>
-                    <a th:href="@{/admin/customers}" class="card-link">
+                    <a th:href="@{/admin/customer-management}" class="card-link">
                         View Customers →
                     </a>
                 </div>
@@ -137,11 +152,11 @@
 
             <div class="quick-actions">
 
-                <a th:href="@{/admin/products}" class="action-btn">
+                <a th:href="@{/admin/products-management}" class="action-btn">
                     + Add / Manage Products
                 </a>
 
-                <a th:href="@{/admin/categories}" class="action-btn secondary">
+                <a th:href="@{/admin/ccategory-management}" class="action-btn secondary">
                     + Add / Manage Categories
                 </a>
 

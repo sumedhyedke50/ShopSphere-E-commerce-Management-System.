@@ -1,4 +1,5 @@
 @charset "UTF-8";
+
 * {
     margin: 0;
     padding: 0;
@@ -7,11 +8,12 @@
 }
 
 body {
-    background: #f8fafc;
-    color: #1e293b;
+    background: #f5f7fb;
+    color: #263238;
 }
 
 /* Navbar */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -40,12 +42,15 @@ nav a {
     color: #374151;
     font-size: 14px;
     font-weight: 600;
+    transition: 0.3s;
 }
 
 nav a:hover,
 nav a.active {
     color: #2563eb;
 }
+
+/* Logout Button */
 
 .logout-btn {
     background: #dc2626;
@@ -55,51 +60,24 @@ nav a.active {
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 .logout-btn:hover {
     background: #b91c1c;
 }
 
+/* Hero Section */
 
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #2563eb;
-}
-
-nav a {
-    text-decoration: none;
-    color: #334155;
-    margin-left: 25px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-nav a:hover,
-nav a.active {
-    color: #2563eb;
-}
-
-.login-btn {
-    background: #2563eb;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 6px;
-}
-
-.login-btn:hover {
-    background: #1d4ed8;
-    color: white;
-}
-
-/* Hero */
 .hero {
-    min-height: 340px;
-    padding: 70px 8%;
+    margin: 35px 6%;
+    padding: 60px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #2563eb, #7c3aed);
+    color: white;
     display: flex;
     align-items: center;
-    background: linear-gradient(120deg, #dbeafe, #eff6ff);
+    min-height: 270px;
 }
 
 .hero-content {
@@ -107,171 +85,204 @@ nav a.active {
 }
 
 .hero h1 {
-    font-size: 46px;
-    line-height: 1.2;
-    margin-bottom: 20px;
-    color: #0f172a;
+    font-size: 36px;
+    margin-bottom: 18px;
 }
 
 .hero h1 span {
-    color: #2563eb;
+    color: #fef08a;
 }
 
 .hero p {
-    font-size: 18px;
-    line-height: 1.7;
-    color: #475569;
-    margin-bottom: 28px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
 .shop-btn {
     display: inline-block;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    padding: 14px 28px;
+    background: white;
+    color: #2563eb;
+    padding: 13px 25px;
     border-radius: 7px;
+    text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
 }
 
 .shop-btn:hover {
-    background: #1d4ed8;
+    background: #e5e7eb;
 }
 
-/* Common Section */
+/* Categories Section */
+
 .section {
-    padding: 65px 8%;
-    text-align: center;
+    padding: 35px 6%;
 }
 
 .section h2 {
-    font-size: 32px;
-    margin-bottom: 12px;
-    color: #0f172a;
+    font-size: 29px;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #1f2937;
 }
 
 .section-description {
-    color: #64748b;
+    text-align: center;
+    color: #6b7280;
     margin-bottom: 35px;
     line-height: 1.6;
 }
 
 /* Category Cards */
+
 .category-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    gap: 25px;
 }
 
 .category-card {
-    display: block;
     background: white;
     padding: 30px 20px;
     border-radius: 12px;
+    text-align: center;
     text-decoration: none;
-    color: #1e293b;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    transition: 0.3s;
+    color: #263238;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .category-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
 }
 
 .category-icon {
     font-size: 45px;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .category-card h3 {
     font-size: 19px;
     margin-bottom: 12px;
+    color: #1f2937;
 }
 
 .category-card p {
-    color: #64748b;
+    color: #6b7280;
     font-size: 14px;
     line-height: 1.6;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .category-link {
+    display: inline-block;
     color: #2563eb;
-    font-weight: bold;
     font-size: 14px;
+    font-weight: bold;
 }
 
-/* Benefits */
+/* Benefits Section */
+
 .benefits {
-    background: #eff6ff;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
 
 .benefit-card {
-    padding: 25px;
+    text-align: center;
+    padding: 30px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
 }
 
 .benefit-card h3 {
     margin: 12px 0;
+    color: #1f2937;
 }
 
 .benefit-card p {
-    color: #64748b;
+    color: #6b7280;
     line-height: 1.6;
 }
 
 /* Footer */
+
 footer {
-    background: #0f172a;
-    color: white;
     text-align: center;
+    background: #111827;
+    color: white;
     padding: 25px;
+    line-height: 1.8;
 }
 
-footer p {
-    color: #cbd5e1;
-    line-height: 1.7;
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+
+    .category-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .navbar {
+        justify-content: center;
+    }
 }
 
-/* Responsive */
-@media (max-width: 992px) {
+@media (max-width: 750px) {
+
     .category-container {
         grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    nav a {
-        margin: 0;
-    }
-
-    .hero h1 {
-        font-size: 35px;
     }
 
     .benefits {
         grid-template-columns: 1fr;
     }
+
+    .hero {
+        padding: 40px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
 }
 
-@media (max-width: 500px) {
-    .category-container {
+@media (max-width: 600px) {
+
+    .category-container,
+    .benefits {
         grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        margin: 25px 5%;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .section {
+        padding: 30px 5%;
     }
 }

@@ -13,7 +13,10 @@ import com.ShopSphere.entity.User;
 import com.ShopSphere.repository.RoleRepository;
 import com.ShopSphere.repository.UserRepository;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Service
+@Slf4j
 public class RegistrationService {
 
 	@Autowired
@@ -35,10 +38,12 @@ public class RegistrationService {
 	public User registerUser(RegistrationDto dto) {
 
 		if (checkEmailExists(dto.getEmail())) {
+			log.error("Email already exists!");
 			throw new IllegalArgumentException("Email already exists!");
 		}
 
 		if (!dto.getPassword().equals(dto.getConfirmPassword())) {
+			log.error("Passwords do not match!");
 			throw new IllegalArgumentException("Passwords do not match!");
 		}
 
