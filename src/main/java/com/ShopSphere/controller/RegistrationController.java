@@ -15,8 +15,11 @@ import com.ShopSphere.service.RegistrationService;
 @Controller
 public class RegistrationController {
 
-	@Autowired
 	RegistrationService service;
+
+	public RegistrationController(RegistrationService service) {
+		this.service = service;
+	}
 
 	@GetMapping("/register")
 	public String showRegistrationForm() {

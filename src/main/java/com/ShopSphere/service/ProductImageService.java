@@ -8,6 +8,9 @@ import com.ShopSphere.repository.ProductImageRepository;
 @Service
 public class ProductImageService {
 
-	@Autowired
 	private ProductImageRepository productImageRepository;
+
+	public ProductImageService(ProductImageRepository productImageRepository) {
+		this.productImageRepository = productImageRepository;
+	}
 }

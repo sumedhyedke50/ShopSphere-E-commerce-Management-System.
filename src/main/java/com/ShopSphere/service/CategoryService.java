@@ -11,10 +11,13 @@ import com.ShopSphere.repository.CategoryRepository;
 @Service
 public class CategoryService {
 
-	@Autowired
 	private static CategoryRepository categoryRepository;
 
-	private Category saveCategory(Category category) {
+	public CategoryService(CategoryRepository categoryRepository) {
+		this.categoryRepository = categoryRepository;
+	}
+
+	public Category saveCategory(Category category) {
 		return categoryRepository.save(category);
 	}
 
@@ -22,4 +25,25 @@ public class CategoryService {
 		return categoryRepository.findAll();
 
 	}
+
+	public Category getCategoryByCategoryName(String categoryName) {
+		return categoryRepository.findByCategoryName(categoryName);
+
+	}
+
+	public List<Category> findByCategoryNameContainingIgnoreCase(String keyword) {
+
+		return categoryRepository.findByCategoryNameContainingIgnoreCase(keyword);
+	}
+
+	public Category updateCategory(Category category) {
+		return categoryRepository.save(category);
+
+	}
+
+	public String deleteCategory(Long id) {
+		categoryRepository.deleteById(id);
+		return "Category Deleted";
+	}
+
 }

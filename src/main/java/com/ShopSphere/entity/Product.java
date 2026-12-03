@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Transient;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -38,6 +39,12 @@ public class Product {
 	@ManyToOne
 	@JoinColumn(name = "categoryId")
 	private Category category;
+
+	@Transient
+	private String categoryName;
+	
+	@Column
+	private boolean productStatus;
 
 	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<ProductImage> productImages = new ArrayList<>();

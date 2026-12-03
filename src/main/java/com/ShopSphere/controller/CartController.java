@@ -7,7 +7,7 @@ import com.ShopSphere.service.CartService;
 
 @Controller
 public class CartController {
-	@Autowired
+	
 	private final CartService cartService;
 
 	public CartController(CartService cartService) {

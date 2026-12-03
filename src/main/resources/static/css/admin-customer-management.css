@@ -32,99 +32,72 @@ body {
     top: 0;
     left: 0;
     background: #111827;
-    color: white;
+    padding: 25px 18px;
     display: flex;
     flex-direction: column;
-    z-index: 100;
+    z-index: 10;
 }
 
-.sidebar-brand {
-    padding: 28px 25px;
-    border-bottom: 1px solid #263244;
-}
-
-.sidebar-brand h2 {
+.logo {
     font-size: 27px;
-    color: white;
+    font-weight: bold;
+    color: #60a5fa;
+    padding: 0 10px;
 }
 
-.sidebar-brand h2 span {
-    color: #3b82f6;
-}
-
-.sidebar-brand p {
-    font-size: 10px;
+.admin-label {
     color: #9ca3af;
-    letter-spacing: 2px;
-    margin-top: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 35px 10px 15px;
 }
 
 .sidebar-menu {
-    padding: 25px 15px;
-    flex: 1;
+    list-style: none;
 }
 
-.menu-heading {
-    color: #6b7280;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin: 0 12px 15px;
+.sidebar-menu li {
+    margin-bottom: 8px;
 }
 
-.menu-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    margin-bottom: 7px;
-    border-radius: 8px;
-    color: #cbd5e1;
+.sidebar-menu a {
+    display: block;
     text-decoration: none;
+    color: #d1d5db;
+    padding: 14px 12px;
+    border-radius: 7px;
     font-size: 14px;
     font-weight: 600;
-    transition: 0.2s ease;
+    transition: 0.3s;
 }
 
-.menu-link:hover,
-.menu-link.active {
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
     background: #2563eb;
     color: white;
 }
 
-.menu-icon {
-    width: 20px;
-    text-align: center;
-    font-size: 18px;
-}
-
-.sidebar-bottom {
-    padding: 18px 15px;
-    border-top: 1px solid #263244;
-}
-
-.sidebar-bottom form {
-    width: 100%;
+.logout-form {
+    margin-top: auto;
 }
 
 .logout-btn {
     width: 100%;
-    padding: 12px;
+    padding: 13px;
     border: none;
-    border-radius: 8px;
-    background: #1f2937;
-    color: #fca5a5;
+    border-radius: 7px;
+    background: #dc2626;
+    color: white;
+    font-weight: bold;
     font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
-    text-align: left;
+    transition: 0.3s;
 }
 
 .logout-btn:hover {
-    background: #374151;
+    background: #b91c1c;
 }
-
-
 /* Main Content */
 
 .main-content {

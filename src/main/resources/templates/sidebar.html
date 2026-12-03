@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div class="table-wrapper">
+
+		<table>
+
+			<thead>
+				<tr>
+					<th>ProductId</th>
+					<th>ProductName</th>
+					<th>Category</th>
+					<th>Price</th>
+					<th>Stock</th>
+					<th>Status</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+
+			<tbody>
+
+				<tr th:each="product : ${products}">
+
+					<td th:text="${product.productId}">Product Id</td>
+
+					<td th:text="${product.productName}">Product Name</td>
+
+					<td
+						th:text="${product.category != null ? product.category.categoryName : 'No Category'}">
+						Category</td>
+
+					<td class="price">₹<span th:text="${product.price}">0.00</span>
+					</td>
+
+					<td th:text="${product.stockQuantity}">0</td>
+
+					<td><span class="status active"
+						th:if="${product.stockQuantity > 0}"> In Stock </span> <span
+						class="status inactive" th:unless="${product.stockQuantity > 0}">
+							Out of Stock </span></td>
+
+
+					<td>
+						<div class="action-buttons">
+
+							<a
+								th:href="@{/admin/products/edit/{id}(id=${product.productId})}"
+								class="edit-btn"> Edit </a>
+
+							<form
+								th:action="@{/admin/products/delete/{id}(id=${product.productId})}"
+								method="post">
+
+								<button type="submit" class="delete-btn">Delete</button>
+
+							</form>
+
+						</div>
+
+					</td>
+
+
+				</tr>
+
+				<tr th:if="${products == null or products.isEmpty()}">
+					<td colspan="7" class="empty-row">No products found.</td>
+				</tr>
+
+			</tbody>
+		</table>
+
+	</div>
+</body>
+</html>

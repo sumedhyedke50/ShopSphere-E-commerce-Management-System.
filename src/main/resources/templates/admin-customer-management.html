@@ -16,54 +16,44 @@
     <!-- Sidebar -->
     <aside class="sidebar">
 
-        <div class="sidebar-brand">
-            <h2>Shop<span>Sphere</span></h2>
-            <p>ADMIN PANEL</p>
-        </div>
+        <div class="logo">ShopSphere</div>
+        <p class="admin-label">ADMIN PANEL</p>
 
-        <div class="sidebar-menu">
+        <ul class="sidebar-menu">
 
-            <p class="menu-heading">MAIN MENU</p>
+            <li>
+                <a  th:href="@{/admin/dashboard}">📊 Dashboard</a>
+            </li>
 
-            <a th:href="@{/admin/dashboard}" class="menu-link">
-                <span class="menu-icon">▦</span>
-                Dashboard
-            </a>
+            <li>
+                <a  th:href="@{/admin/products-management}">
+                    📦 Products
+                </a>
+            </li>
 
-            <a th:href="@{/admin/products}" class="menu-link">
-                <span class="menu-icon">▣</span>
-                Products
-            </a>
+            <li>
+                <a  th:href="@{/admin/category-management}">📁 Categories</a>
+            </li>
 
-            <a th:href="@{/admin/categories}" class="menu-link">
-                <span class="menu-icon">▤</span>
-                Categories
-            </a>
+            <li>
+                <a th:href="@{/admin/orders}">🛒 Orders</a>
+            </li>
 
-            <a th:href="@{/admin/orders}" class="menu-link">
-                <span class="menu-icon">▧</span>
-                Orders
-            </a>
+            <li>
+                <a class="active" th:href="@{/admin/customer-management}">👥 Customers</a>
+            </li>
 
-            <a th:href="@{/admin/customers}" class="menu-link active">
-                <span class="menu-icon">♙</span>
-                Customers
-            </a>
+            <li>
+                <a th:href="@{/admin/reports}">📈 Reports</a>
+            </li>
 
-            <a th:href="@{/admin/reports}" class="menu-link">
-                <span class="menu-icon">▥</span>
-                Reports
-            </a>
+        </ul>
 
-        </div>
-
-        <div class="sidebar-bottom">
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="logout-btn">
-                    <span>↪</span> Logout
-                </button>
-            </form>
-        </div>
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="logout-btn">
+                ↪ Logout
+            </button>
+        </form>
 
     </aside>
 

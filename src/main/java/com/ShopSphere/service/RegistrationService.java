@@ -19,12 +19,11 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class RegistrationService {
 
-	@Autowired
-	private final UserRepository userRepository;
-	@Autowired
-	private final RoleRepository roleRepository;
-	@Autowired
-	private final PasswordEncoder passwordEncoder;
+	private UserRepository userRepository;
+
+	private RoleRepository roleRepository;
+
+	private PasswordEncoder passwordEncoder;
 
 	public RegistrationService(UserRepository userRepository, RoleRepository roleRepository,
 			PasswordEncoder passwordEncoder) {
@@ -33,7 +32,6 @@ public class RegistrationService {
 		this.roleRepository = roleRepository;
 		this.passwordEncoder = passwordEncoder;
 	}
-	
 
 	public User registerUser(RegistrationDto dto) {
 
