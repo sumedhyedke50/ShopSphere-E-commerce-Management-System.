@@ -1,172 +1,110 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ShopSphere | Add Product</title>
-
-<link rel="stylesheet" th:href="@{/css/addproducts.css}">
+<link rel="stylesheet" th:href="@{/css/add_pro_and_category.css}">
 </head>
-
 <body>
-
-	<!-- Sidebar -->
 	<aside class="sidebar">
-
 		<div class="logo">ShopSphere</div>
-
 		<p class="admin-label">ADMIN PANEL</p>
-
 		<ul class="sidebar-menu">
-
 			<li><a th:href="@{/admin/dashboard}">📊 Dashboard</a></li>
+			<li><a class="active" th:href="@{/admin/products-management}">📦
+					Products</a></li>
+			<li><a th:href="@{/admin/category-management}">📁 Categories</a></li>
 
-			<li><a class="active" th:href="@{/admin/products-management}">
-					📦 Products </a></li>
-
-			<li><a th:href="@{/admin/category-management}">📁 Categories</a>
-			</li>
-
-			<li><a th:href="@{/admin/orders}">🛒 Orders</a></li>
-
-			<li><a th:href="@{/admin/customer-management}">👥 Customers</a>
-			</li>
-
-			<li><a th:href="@{/admin/reports}">📈 Reports</a></li>
+			<li><a th:href="@{/admin/customer-management}">👥 Customers</a></li>
 
 		</ul>
-
 		<form th:action="@{/logout}" method="post" class="logout-form">
 			<button type="submit" class="logout-btn">↪ Logout</button>
 		</form>
-
 	</aside>
 
-
-	<!-- Main Content -->
 	<main class="main-content">
-
-		<!-- Topbar -->
 		<header class="topbar">
-
 			<div>
 				<h2>Add New Product</h2>
 				<p>Add a new product to your ShopSphere store</p>
 			</div>
-
 			<div class="admin-profile">
 				<div class="avatar">A</div>
-
 				<div>
 					<strong>Administrator</strong> <small>Admin Account</small>
 				</div>
 			</div>
-
 		</header>
 
-
-		<!-- Page Heading -->
 		<section class="page-heading">
-
 			<div>
 				<h1>Create Product</h1>
 				<p>Enter the product details below to add it to your store.</p>
 			</div>
-
-			<a th:href="@{/admin/products-management}" class="back-btn"> ←
-				Back to Products </a>
-
+			<a th:href="@{/admin/products-management}" class="back-btn">←
+				Back to Products</a>
 		</section>
 
-
-		<!-- Add Product Form -->
 		<section class="form-section">
-
 			<div class="form-card">
-
-				<div class="form-header" >
+				<div class="form-header">
 					<h2>Product Information</h2>
 					<p>Fill in all the required product details.</p>
-
-					<h1 th:if="${success}" style="color: green" class="alert alert-success"
-						th:text="${success}"></h1>
-
-					<!-- Error Message -->
-					<h1 th:if="${error}" style="color: red" class="alert alert-danger" th:text="${error}">
-					</h1>
+					<div th:if="${success}" class="form-alert success"
+						th:text="${success}"></div>
+					<div th:if="${error}" class="form-alert error" th:text="${error}"></div>
 				</div>
 
 				<form th:action="@{/admin/save-product}" method="post"
 					class="product-form">
-
-					<!-- Product Name -->
 					<div class="form-group">
-						<label for="productName">Product Name *</label> <input type="text"
-							id="productName" name="productName"
-							placeholder="Enter product name" required>
+						<label for="productName">Product Name <span
+							aria-hidden="true">*</span></label> <input type="text" id="productName"
+							name="productName" placeholder="Enter product name" required>
 					</div>
 
-
-					<!-- Product Description -->
 					<div class="form-group">
-						<label for="productDescription">Product Description *</label>
-
+						<label for="productDescription">Product Description <span
+							aria-hidden="true">*</span></label>
 						<textarea id="productDescription" name="productDescription"
 							rows="4" placeholder="Enter product description" required></textarea>
 					</div>
 
-
-					<!-- Price and Stock -->
 					<div class="form-row">
-
 						<div class="form-group">
-							<label for="price">Price (₹) *</label> <input type="number"
-								id="price" name="price" placeholder="Enter price" min="0.01"
-								step="0.01" required>
+							<label for="price">Price (₹) <span aria-hidden="true">*</span></label>
+							<input type="number" id="price" name="price"
+								placeholder="Enter price" min="0.01" step="0.01" required>
 						</div>
-
 						<div class="form-group">
-							<label for="stockQuantity">Stock Quantity *</label> <input
-								type="number" id="stockQuantity" name="stockQuantity"
-								placeholder="Enter quantity" min="0" required>
+							<label for="stockQuantity">Stock Quantity <span
+								aria-hidden="true">*</span></label> <input type="number"
+								id="stockQuantity" name="stockQuantity"
+								placeholder="Enter quantity" min="0" step="1" required>
 						</div>
-
 					</div>
 
-
-					<!-- Category -->
 					<div class="form-group">
-						<label for="categoryName">Product Category *</label> <input
-							type="text" id="categoryName" name="categoryName"
-							placeholder="Enter product Category Name">
+						<label for="categoryName">Product Category <span
+							aria-hidden="true">*</span></label> <input type="text" id="categoryName"
+							name="categoryName" placeholder="Enter product category name"
+							required>
 					</div>
 
-
-					<!-- Buttons -->
 					<div class="form-actions">
-
-						<a th:href="@{/admin/products-management}" class="cancel-btn">
-							Cancel </a>
-
+						<a th:href="@{/admin/products-management}" class="cancel-btn">Cancel</a>
 						<button type="submit" class="submit-btn">+ Add Product</button>
-
 					</div>
-
 				</form>
-
 			</div>
-
 		</section>
 
-
-		<!-- Footer -->
 		<footer>
-			© 2026 ShopSphere. All Rights Reserved. <span>Admin Panel</span>
+			<span>© 2026 ShopSphere. All Rights Reserved.</span> <span>Admin
+				Panel</span>
 		</footer>
-
 	</main>
-
 </body>
 </html>

@@ -13,6 +13,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Transient;
 import lombok.Data;
 import lombok.Getter;
@@ -46,6 +47,6 @@ public class Product {
 	@Column
 	private boolean productStatus;
 
-	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
-	private List<ProductImage> productImages = new ArrayList<>();
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+	private ProductImage productImages;
 }

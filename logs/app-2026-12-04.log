@@ -1,0 +1,261 @@
+2026-12-04 11:15:55,273 INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.5.Final
+
+2026-12-04 11:15:55,402 INFO  com.ShopSphere.ShopSphereApplication - Starting ShopSphereApplication using Java 25.0.4.1 with PID 2688 (C:\Users\sonuy\Downloads\springProject4\ShopSphere\ShopSphere\target\classes started by sonuy in C:\Users\sonuy\Downloads\springProject4\ShopSphere\ShopSphere)
+
+2026-12-04 11:15:55,405 INFO  com.ShopSphere.ShopSphereApplication - No active profile set, falling back to 1 default profile: "default"
+
+2026-12-04 11:15:55,517 INFO  org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+
+2026-12-04 11:15:55,518 INFO  org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+
+2026-12-04 11:15:56,606 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+
+2026-12-04 11:15:56,819 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 183 ms. Found 10 JPA repository interfaces.
+
+2026-12-04 11:15:58,339 INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+
+2026-12-04 11:15:58,380 INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:15:58,385 INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+
+2026-12-04 11:15:58,387 INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+
+2026-12-04 11:15:58,485 INFO  org.springframework.boot.web.context.servlet.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 2966 ms
+
+2026-12-04 11:15:58,843 INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+
+2026-12-04 11:15:58,915 INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.13.Final
+
+2026-12-04 11:15:59,406 INFO  org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+
+2026-12-04 11:15:59,442 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+
+2026-12-04 11:15:59,609 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1469e192
+
+2026-12-04 11:15:59,610 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+
+2026-12-04 11:15:59,701 INFO  org.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/shopsphere_db?useSSL=false&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: shopsphere_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+
+2026-12-04 11:16:01,700 INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+
+2026-12-04 11:16:01,800 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+
+2026-12-04 11:16:01,996 INFO  org.springframework.data.jpa.repository.query.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+
+2026-12-04 11:16:02,963 INFO  org.springframework.security.config.annotation.authentication.configuration.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+
+2026-12-04 11:16:02,963 WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+
+2026-12-04 11:16:03,548 INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:16:03,575 INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+
+2026-12-04 11:16:03,587 INFO  com.ShopSphere.ShopSphereApplication - Started ShopSphereApplication in 9.253 seconds (process running for 10.069)
+
+2026-12-04 11:16:13,793 INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+
+2026-12-04 11:16:13,794 INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+
+2026-12-04 11:16:13,796 INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+
+2026-12-04 11:17:15,946 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-04 11:17:36,723 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-04 11:17:36,740 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-04 11:17:49,772 DEBUG org.hibernate.SQL - 
+    select
+        p1_0.product_id,
+        p1_0.category_id,
+        p1_0.price,
+        p1_0.product_description,
+        p1_0.product_images_image_id,
+        p1_0.product_name,
+        p1_0.product_status,
+        p1_0.stock_quantity 
+    from
+        product p1_0 
+    where
+        upper(p1_0.product_name) like upper(?) escape '\\'
+
+2026-12-04 11:17:49,802 DEBUG org.hibernate.SQL - 
+    select
+        c1_0.category_id,
+        c1_0.category_name,
+        c1_0.description 
+    from
+        category c1_0 
+    where
+        c1_0.category_id=?
+
+2026-12-04 11:17:49,823 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-04 11:17:49,829 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-04 11:18:19,767 DEBUG org.hibernate.SQL - 
+    select
+        c1_0.category_id,
+        c1_0.category_name,
+        c1_0.description 
+    from
+        category c1_0 
+    where
+        upper(c1_0.category_name) like upper(?) escape '\\'
+
+2026-12-04 11:20:08,323 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-04 11:23:31,659 INFO  org.springframework.boot.devtools.autoconfigure.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 3 class path changes (0 additions, 0 deletions, 3 modifications)
+
+2026-12-04 11:23:31,669 INFO  org.springframework.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+
+2026-12-04 11:23:31,671 INFO  org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:23:31,683 INFO  org.springframework.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+
+2026-12-04 11:23:31,684 INFO  org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:23:31,695 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+
+2026-12-04 11:23:31,705 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+
+2026-12-04 11:23:31,718 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+
+2026-12-04 11:23:31,845 INFO  com.ShopSphere.ShopSphereApplication - Starting ShopSphereApplication using Java 25.0.4.1 with PID 2688 (C:\Users\sonuy\Downloads\springProject4\ShopSphere\ShopSphere\target\classes started by sonuy in C:\Users\sonuy\Downloads\springProject4\ShopSphere\ShopSphere)
+
+2026-12-04 11:23:31,846 INFO  com.ShopSphere.ShopSphereApplication - No active profile set, falling back to 1 default profile: "default"
+
+2026-12-04 11:23:32,135 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+
+2026-12-04 11:23:32,179 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 41 ms. Found 10 JPA repository interfaces.
+
+2026-12-04 11:23:32,323 INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+
+2026-12-04 11:23:32,326 INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:23:32,327 INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+
+2026-12-04 11:23:32,327 INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+
+2026-12-04 11:23:32,355 INFO  org.springframework.boot.web.context.servlet.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 507 ms
+
+2026-12-04 11:23:32,413 INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+
+2026-12-04 11:23:32,453 INFO  org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+
+2026-12-04 11:23:32,455 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+
+2026-12-04 11:23:32,461 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@434083f6
+
+2026-12-04 11:23:32,462 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+
+2026-12-04 11:23:32,465 INFO  org.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/shopsphere_db?useSSL=false&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: shopsphere_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+
+2026-12-04 11:23:32,641 INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+
+2026-12-04 11:23:32,661 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+
+2026-12-04 11:23:32,910 INFO  org.springframework.security.config.annotation.authentication.configuration.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+
+2026-12-04 11:23:32,911 WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+
+2026-12-04 11:23:33,306 INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:23:33,312 INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+
+2026-12-04 11:23:33,320 INFO  com.ShopSphere.ShopSphereApplication - Started ShopSphereApplication in 1.511 seconds (process running for 459.802)
+
+2026-12-04 11:23:33,324 INFO  org.springframework.boot.devtools.autoconfigure.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+
+2026-12-04 11:24:37,880 INFO  org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin - Application shutdown requested.
+
+2026-12-04 11:24:37,883 INFO  org.springframework.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+
+2026-12-04 11:24:37,885 INFO  org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:24:37,896 INFO  org.springframework.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+
+2026-12-04 11:24:37,897 INFO  org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+
+2026-12-04 11:24:37,904 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+
+2026-12-04 11:24:37,906 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+
+2026-12-04 11:24:37,911 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+
