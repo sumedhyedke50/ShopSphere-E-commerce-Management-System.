@@ -485,3 +485,108 @@
     from
         product p1_0
 
+2026-12-05 14:14:07,298 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:14:20,565 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:15:24,242 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:15:25,035 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:15:41,206 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
