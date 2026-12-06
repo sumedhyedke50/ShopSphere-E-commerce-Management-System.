@@ -1,0 +1,608 @@
+2026-12-05 13:34:48,832 INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.5.Final
+
+2026-12-05 13:34:49,014 INFO  com.ShopSphere.ShopSphereApplication - Starting ShopSphereApplication using Java 25.0.4.1 with PID 8108 (C:\Users\sonuy\Downloads\springProject4\ShopSphere\ShopSphere\target\classes started by sonuy in C:\Users\sonuy\Downloads\springProject4\ShopSphere\ShopSphere)
+
+2026-12-05 13:34:49,016 INFO  com.ShopSphere.ShopSphereApplication - No active profile set, falling back to 1 default profile: "default"
+
+2026-12-05 13:34:49,127 INFO  org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+
+2026-12-05 13:34:49,128 INFO  org.springframework.boot.devtools.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+
+2026-12-05 13:34:50,983 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+
+2026-12-05 13:34:51,090 INFO  org.springframework.data.repository.config.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 95 ms. Found 10 JPA repository interfaces.
+
+2026-12-05 13:34:52,261 INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+
+2026-12-05 13:34:52,294 INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+
+2026-12-05 13:34:52,299 INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+
+2026-12-05 13:34:52,300 INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+
+2026-12-05 13:34:52,433 INFO  org.springframework.boot.web.context.servlet.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 3304 ms
+
+2026-12-05 13:34:52,782 INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+
+2026-12-05 13:34:52,870 INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.13.Final
+
+2026-12-05 13:34:53,671 INFO  org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+
+2026-12-05 13:34:53,740 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+
+2026-12-05 13:34:53,948 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7658e78
+
+2026-12-05 13:34:53,951 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+
+2026-12-05 13:34:54,108 INFO  org.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/shopsphere_db?useSSL=false&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: shopsphere_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+
+2026-12-05 13:34:55,886 INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+
+2026-12-05 13:34:56,018 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+
+2026-12-05 13:34:56,159 INFO  org.springframework.data.jpa.repository.query.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+
+2026-12-05 13:34:57,333 INFO  org.springframework.security.config.annotation.authentication.configuration.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+
+2026-12-05 13:34:57,333 WARN  org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+
+2026-12-05 13:34:58,065 INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+
+2026-12-05 13:34:58,088 INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+
+2026-12-05 13:34:58,100 INFO  com.ShopSphere.ShopSphereApplication - Started ShopSphereApplication in 10.569 seconds (process running for 12.65)
+
+2026-12-05 13:35:11,962 INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+
+2026-12-05 13:35:11,963 INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+
+2026-12-05 13:35:11,967 INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+
+2026-12-05 13:35:23,424 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 13:48:00,276 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:48:00,308 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:48:35,444 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:48:35,458 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:48:44,304 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:48:44,311 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:49:54,230 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:49:54,239 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:23,958 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:23,971 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:27,507 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:27,521 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:31,423 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:31,434 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:39,726 DEBUG org.hibernate.SQL - 
+    select
+        p1_0.product_id,
+        p1_0.category_id,
+        p1_0.price,
+        p1_0.product_description,
+        p1_0.product_images_image_id,
+        p1_0.product_name,
+        p1_0.product_status,
+        p1_0.stock_quantity 
+    from
+        product p1_0 
+    where
+        upper(p1_0.product_name) like upper(?) escape '\\'
+
+2026-12-05 13:51:39,761 DEBUG org.hibernate.SQL - 
+    select
+        c1_0.category_id,
+        c1_0.category_name,
+        c1_0.description 
+    from
+        category c1_0 
+    where
+        c1_0.category_id=?
+
+2026-12-05 13:51:39,782 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:39,791 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:48,122 DEBUG org.hibernate.SQL - 
+    select
+        c1_0.category_id,
+        c1_0.category_name,
+        c1_0.description 
+    from
+        category c1_0 
+    where
+        upper(c1_0.category_name) like upper(?) escape '\\'
+
+2026-12-05 13:51:55,364 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:51:55,374 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:53:46,890 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:53:46,903 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:56:09,795 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:56:09,807 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:57:11,538 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:57:11,548 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:57:14,602 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:57:14,611 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:20,001 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:20,013 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:22,441 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:22,450 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:38,714 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:38,724 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:39,191 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:58:39,200 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:59:40,733 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:59:40,746 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:59:40,994 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 13:59:41,003 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:00:08,037 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:00:08,045 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:00:22,393 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:00:22,402 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:09,008 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:09,017 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:12,410 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:12,418 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:16,254 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:16,262 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:18,846 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:04:18,853 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:03,371 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:03,381 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:05,422 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:05,431 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:12,342 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:12,349 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:30,231 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:30,239 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:48,745 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:05:48,757 DEBUG org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        product p1_0
+
+2026-12-05 14:14:07,298 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:14:20,565 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:15:24,242 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:15:25,035 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:15:41,206 DEBUG org.hibernate.SQL - 
+    select
+        u1_0.user_id,
+        u1_0.email,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        r1_0.user_id,
+        r1_1.role_id,
+        r1_1.role_name 
+    from
+        user u1_0 
+    left join
+        user_roles r1_0 
+            on u1_0.user_id=r1_0.user_id 
+    left join
+        role r1_1 
+            on r1_1.role_id=r1_0.role_id 
+    where
+        u1_0.email=?
+
+2026-12-05 14:47:22,829 INFO  org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin - Application shutdown requested.
+
+2026-12-05 14:47:22,843 INFO  org.springframework.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+
+2026-12-05 14:47:22,845 INFO  org.apache.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+
+2026-12-05 14:47:22,851 INFO  org.springframework.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+
+2026-12-05 14:47:22,852 INFO  org.apache.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+
+2026-12-05 14:47:22,863 INFO  org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+
+2026-12-05 14:47:22,874 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+
+2026-12-05 14:47:22,880 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+

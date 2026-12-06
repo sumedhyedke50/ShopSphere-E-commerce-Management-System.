@@ -46,4 +46,10 @@ public class CategoryService {
 		return "Category Deleted";
 	}
 
+	public Category getCategoryById(Long id) {
+		Category category = categoryRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Product not found with ID: " + id));
+		return category;
+	}
+
 }

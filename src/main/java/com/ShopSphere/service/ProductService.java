@@ -11,6 +11,8 @@ import com.ShopSphere.entity.Category;
 import com.ShopSphere.entity.Product;
 import com.ShopSphere.repository.ProductRepository;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
 public class ProductService {
 
@@ -61,6 +63,17 @@ public class ProductService {
 
 		productRepository.deleteById(id);
 
+	}
+
+	public Product getProductById(Long id) {
+		Product product = productRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("no such type of product avilable"));
+		return product;
+	}
+
+	public Product updateProduct(Product product) {
+
+		return productRepository.save(product);
 	}
 
 }

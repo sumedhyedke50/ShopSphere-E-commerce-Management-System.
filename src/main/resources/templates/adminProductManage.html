@@ -42,24 +42,21 @@
 	<!-- Main Content -->
 	<main class="main-content">
 
-		<!-- Topbar -->
-		<header class="topbar">
+		   <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage your ShopSphere store</p>
+            </div>
 
-			<div>
-				<h1>Product Management</h1>
-				<p>Manage your store products and inventory.</p>
-			</div>
-
-			<div class="admin-profile">
-				<span class="admin-avatar"></span>
-				<div>
-					<h4>Administrator</h4>
-					<p>Store Manager</p>
-				</div>
-			</div>
-
-		</header>
-
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Account</small>
+                </div>
+            </div>
+        </header>
 		<!-- Product Overview -->
 		<section class="stats-container">
 
@@ -180,7 +177,7 @@
 
 										<td>
 											<!-- Edit Button --> <a
-											th:href="@{/admin/products/edit{id}(id=${product.productId})}"
+											th:href="@{/admin/products/edit/{id}(id=${product.productId})}"
 											class="btn btn-primary btn-sm"> Edit </a> <!-- Delete Button -->
 											<form
 												th:action="@{/admin/deleteproduct{id}(id=${product.productId})}"

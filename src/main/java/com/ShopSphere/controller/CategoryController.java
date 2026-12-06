@@ -53,18 +53,23 @@ public class CategoryController {
 		return "admin-category-management";
 	}
 
-	
 	@GetMapping("/edit{id}")
-	public String updateCategory(@PathVariable Long id)
-	{
-//		Category ca = categoryService.updateCategory(null);
+	public String editCategory(@PathVariable Long id, Model model) {
+		Category category = categoryService.getCategoryById(id);
+		model.addAttribute("category", category);
+		return "admin/category-edit";
+	}
+
+	@PostMapping("/update")
+	public String updateCategory(@ModelAttribute Category category, Model model) {
+		categoryService.updateCategory(category);
+
+		model.addAttribute("updated", "category updated successfully");
 		return "admin-category-management";
 	}
-	
-	
+
 	@PostMapping("/delete{id}")
-	public String deleteCategory(@PathVariable Long id)
-	{
+	public String deleteCategory(@PathVariable Long id) {
 		String result = categoryService.deleteCategory(id);
 		return "admin-category-management";
 	}

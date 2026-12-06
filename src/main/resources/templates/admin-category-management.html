@@ -30,7 +30,7 @@
 			<li><a th:href="@{/admin/customer-management}">👥 Customers</a>
 			</li>
 
-			
+
 		</ul>
 
 		<form th:action="@{/logout}" method="post" class="logout-form">
@@ -42,24 +42,21 @@
 	<!-- Main Content -->
 	<main class="main-content">
 
-		<!-- Topbar -->
-		<header class="topbar">
+		   <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage your ShopSphere store</p>
+            </div>
 
-			<div>
-				<h1>Category Management</h1>
-				<p>Create, organize and manage your product categories.</p>
-			</div>
-
-			<div class="admin-profile">
-				<span class="admin-avatar">A</span>
-
-				<div>
-					<h4>Administrator</h4>
-					<p>Store Manager</p>
-				</div>
-			</div>
-
-		</header>
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Account</small>
+                </div>
+            </div>
+        </header>
 
 		<!-- Statistics -->
 		<section class="stats-container">
@@ -88,6 +85,14 @@
 				</div>
 			</div>
 
+			<div class="stat-card">
+				<div class="stat-icon orange">🗂️</div>
+				<div>
+					<p>Categories Messages</p>
+					<p class="success-message" th:if="${updated}" th:text="${updated}" />
+				</div>
+			</div>
+
 		</section>
 
 		<!-- Categories Section -->
@@ -104,6 +109,7 @@
 					Category </a>
 
 			</div>
+
 
 			<!-- Search -->
 			<form th:action="@{/admin/categories/search}" method="get"

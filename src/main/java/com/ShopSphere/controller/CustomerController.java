@@ -1,20 +1,19 @@
 package com.ShopSphere.controller;
 
-import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.ShopSphere.entity.Category;
-import com.ShopSphere.entity.Product;
-import com.ShopSphere.service.CategoryService;
-import com.ShopSphere.service.ProductService;
+import com.ShopSphere.service.UserService;
+
 
 @Controller
 @RequestMapping("/customer")
 public class CustomerController {
+	
+	private UserService userService;
 
 	@GetMapping("/dashboard")
 	public String customerDashboard(Model model) {
@@ -51,4 +50,6 @@ public class CustomerController {
 	public String customerCart() {
 		return "customer-cart";
 	}
+	
+
 }

@@ -16,7 +16,7 @@ import com.ShopSphere.config.RoleBasedLoginSuccessHandler;
 @Configuration
 public class SecurityConfig {
 
-	@Autowired
+	
 	private final RoleBasedLoginSuccessHandler successHandler;
 
 	public SecurityConfig(RoleBasedLoginSuccessHandler successHandler) {

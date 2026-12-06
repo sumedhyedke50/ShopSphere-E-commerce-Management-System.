@@ -1,0 +1,260 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #263238;
+}
+
+
+/* Navbar */
+.admin-navbar {
+    background: #172554;
+    padding: 16px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.admin-label {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* Main Container */
+.page-container {
+    max-width: 1050px;
+    margin: 45px auto;
+}
+
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.edit-badge {
+    background: #e0e7ff;
+    color: #1e40af;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Form Card */
+.form-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e9edf5;
+}
+
+
+/* Card Heading */
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.heading-icon {
+    width: 48px;
+    height: 48px;
+    background: #e0e7ff;
+    color: #1e3a8a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.card-heading h5 {
+    color: #172554;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.card-heading small {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.form-card hr {
+    margin: 25px 0;
+    border-color: #e2e8f0;
+}
+
+
+/* Form Labels */
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #ef4444;
+}
+
+
+/* Form Controls */
+.form-control {
+    min-height: 46px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: #334155;
+    box-shadow: none;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+textarea.form-control {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.input-group-text {
+    background: #f1f5f9;
+    border-color: #dbe2ea;
+    color: #475569;
+    font-weight: 600;
+}
+
+
+/* Action Buttons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #dbe2ea;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.btn-update {
+    background: #1e3a8a;
+    color: #ffffff;
+    border: none;
+    padding: 11px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.btn-update:hover {
+    background: #172554;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* Footer */
+.page-footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .page-container {
+        margin-top: 30px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .page-header h2 {
+        font-size: 23px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .admin-label {
+        display: none;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-header {
+        flex-direction: column;
+    }
+
+    .edit-badge {
+        align-self: flex-start;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+}

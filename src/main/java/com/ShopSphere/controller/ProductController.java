@@ -89,4 +89,19 @@ public class ProductController {
 		return "adminProductManage";
 	}
 
+	@GetMapping("/products/edit/{id}")
+	public String editProduct(@PathVariable Long id, Model model) {
+		Product product = service.getProductById(id);
+		model.addAttribute("product", product);
+		return "admin/product-edit";
+	}
+
+	@PostMapping("/products/update")
+	public String updateProduct(@ModelAttribute Product product, Model model) {
+
+		service.updateProduct(product);
+		model.addAttribute("update", "product updated successfulyy..");
+		return "adminProductManage";
+	}
+
 }

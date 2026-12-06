@@ -1,5 +1,8 @@
 package com.ShopSphere.repository;
 
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -18,4 +21,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
         WHERE u.email = :email
     """)
     User findByEmailWithRoles(@Param("email") String email);
+
+	List<User> findByfirstName(String keyword);
 }

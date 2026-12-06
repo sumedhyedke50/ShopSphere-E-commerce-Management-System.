@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Customer | ShopSphere Admin</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/admin-update-customer.css}">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" th:href="@{/admin/dashboard}">
+                ShopSphere <span class="badge bg-primary fs-6 fw-semibold">ADMIN</span>
+            </a>
+
+            <a th:href="@{/admin/customers}" class="btn btn-light btn-sm fw-medium">
+                Back to Customers
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container page-container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-5">
+
+                <div class="card border-0 shadow-sm rounded-4 form-card">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4 form-header">
+                            <div class="icon-box d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 fs-2 mb-3"
+                                 style="width: 64px; height: 64px;">
+                                👤
+                            </div>
+                            <h2 class="h4 fw-bold text-dark mb-1">Update Customer</h2>
+                            <p class="text-muted small mb-0">Update customer information and save your changes.</p>
+                        </div>
+
+                        <form th:action="@{/admin/customers/update}"
+                              th:object="${customer}"
+                              method="post">
+
+                            <input type="hidden" th:field="*{userId}">
+
+                            <!-- First Name -->
+                            <div class="mb-3">
+                                <label for="firstName" class="form-label fw-semibold">First Name</label>
+                                <input type="text"
+                                       id="firstName"
+                                       class="form-control"
+                                       th:field="*{firstName}"
+                                       placeholder="Enter first name"
+                                       required>
+                            </div>
+
+                            <!-- Last Name -->
+                            <div class="mb-3">
+                                <label for="lastName" class="form-label fw-semibold">Last Name</label>
+                                <input type="text"
+                                       id="lastName"
+                                       class="form-control"
+                                       th:field="*{lastName}"
+                                       placeholder="Enter last name"
+                                       required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-4">
+                                <label for="email" class="form-label fw-semibold">Email Address</label>
+                                <input type="email"
+                                       id="email"
+                                       class="form-control"
+                                       th:field="*{email}"
+                                       placeholder="Enter email address"
+                                       required>
+                            </div>
+                            
+                          <input type="hidden" th:field="*{password}">
+
+                            <div class="d-flex justify-content-end gap-2 pt-3 border-top button-group">
+                                <a th:href="@{/admin/customers}" class="btn btn-outline-secondary px-4 btn-cancel">
+                                    Cancel
+                                </a>
+
+                                <button type="submit" class="btn btn-primary px-4 btn-update">
+                                    Update Customer
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
