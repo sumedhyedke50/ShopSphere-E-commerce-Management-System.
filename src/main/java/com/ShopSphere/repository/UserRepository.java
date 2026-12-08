@@ -23,4 +23,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     User findByEmailWithRoles(@Param("email") String email);
 
 	List<User> findByfirstName(String keyword);
+
+	User getUserByEmail(String name);
 }

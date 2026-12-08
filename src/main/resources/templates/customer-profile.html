@@ -2,292 +2,242 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ShopSphere | My Profile</title>
+<title>ShopSphere | My Profile</title>
 
-    <link rel="stylesheet" th:href="@{/css/customer-profile.css}">
+<link rel="stylesheet" th:href="@{/css/customer-profile.css}">
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <header class="navbar">
+	<!-- Navbar -->
+	<header class="navbar">
 
-        <div class="logo">ShopSphere</div>
+		<div class="logo">ShopSphere</div>
 
-        <nav>
-            <a th:href="@{/customer/dashboard}">Home</a>
-            <a th:href="@{/customer/products}">Products</a>
-            <a th:href="@{/customer/categories}">Categories</a>
-            <a th:href="@{/customer/orders}">My Orders</a>
-            <a th:href="@{/customer/cart}">My Cart</a>
-            <a th:href="@{/customer/profile}" class="active">My Profile</a>
-        </nav>
+		<nav>
+			<a th:href="@{/customer/dashboard}">Home</a> <a
+				th:href="@{/customer/products}">Products</a> <a
+				th:href="@{/customer/categories}">Categories</a> <a
+				th:href="@{/customer/orders}">My Orders</a> <a
+				th:href="@{/customer/cart}">My Cart</a> <a
+				th:href="@{/customer/profile}" class="active">My Profile</a>
+		</nav>
 
-        <!-- Logout -->
-        <form th:action="@{/logout}" method="post">
-            <button type="submit" class="logout-btn">Logout</button>
-        </form>
+		<!-- Logout -->
+		<form th:action="@{/logout}" method="post">
+			<button type="submit" class="logout-btn">Logout</button>
+		</form>
 
-    </header>
+	</header>
 
 
-    <!-- Profile Hero Section -->
-    <section class="profile-hero">
+	<!-- Profile Hero Section -->
+	<section class="profile-hero">
 
-        <div>
-            <h1>My Profile</h1>
+		<div>
+			<h1>My Profile</h1>
 
-            <p>
-                Manage your personal information and account settings
-                from one convenient place.
-            </p>
-        </div>
+			<p>Manage your personal information and account settings from one
+				convenient place.</p>
+		</div>
 
-        <div class="profile-icon">👤</div>
+		<div class="profile-icon">👤</div>
 
-    </section>
+	</section>
 
 
-    <!-- Profile Main Section -->
-    <section class="profile-section">
+	<!-- Profile Main Section -->
+	<section class="profile-section">
 
-        <div class="profile-container">
+		<div class="profile-container">
 
-            <!-- Left Profile Card -->
-            <div class="profile-sidebar">
+			<!-- Left Profile Card -->
+			<div class="profile-sidebar">
 
-                <div class="user-avatar">👤</div>
+				<div class="user-avatar">👤</div>
 
-                <h2 th:text="${customer != null ? customer.name : 'Customer Name'}">
-                    Customer Name
-                </h2>
+				<h2 th:text="${customer.firstName }">Customer Name</h2>
 
-                <p class="user-role">Customer Account</p>
+				<p class="user-role">Customer Account</p>
 
-                <div class="profile-links">
+				<div class="profile-links">
 
-                    <a href="#personal-info" class="selected">
-                        👤 Personal Information
-                    </a>
+					<a href="#personal-info" class="selected"> 👤 Personal
+						Information </a> <a href="#contact-info"> 📞 Contact Information </a>
 
-                    <a href="#contact-info">
-                        📞 Contact Information
-                    </a>
+					<a href="#account-info"> 🔐 Account Information </a> <a
+						th:href="@{/customer/addresses}"> 📍 Manage Addresses </a> <a
+						th:href="@{/customer/change-password}"> 🔑 Change Password </a>
 
-                    <a href="#account-info">
-                        🔐 Account Information
-                    </a>
+				</div>
 
-                    <a th:href="@{/customer/addresses}">
-                        📍 Manage Addresses
-                    </a>
+			</div>
 
-                    <a th:href="@{/customer/change-password}">
-                        🔑 Change Password
-                    </a>
 
-                </div>
+			<!-- Right Profile Content -->
+			<div class="profile-content">
 
-            </div>
+				<!-- Personal Information -->
+				<div class="info-card" id="personal-info">
 
+					<div class="card-heading">
 
-            <!-- Right Profile Content -->
-            <div class="profile-content">
+						<div>
+							<h2>Personal Information</h2>
+							<p>Manage your personal details.</p>
+						</div>
 
-                <!-- Personal Information -->
-                <div class="info-card" id="personal-info">
+						<a th:href="@{/customer/profile/edit}" class="edit-btn"> Edit
+							Profile </a>
 
-                    <div class="card-heading">
+					</div>
 
-                        <div>
-                            <h2>Personal Information</h2>
-                            <p>Manage your personal details.</p>
-                        </div>
+					<div class="info-grid">
 
-                        <a th:href="@{/customer/profile/edit}"
-                           class="edit-btn">
-                            Edit Profile
-                        </a>
+						<div class="info-item">
+							<label>First Name</label>
+							<p th:text="${customer.firstName }">Customer</p>
+						</div>
 
-                    </div>
+						<div class="info-item">
+							<label>Last Name</label>
+							<p th:text="${customer.lastName }">Name</p>
+						</div>
 
-                    <div class="info-grid">
+						<div class="info-item">
+							<label>Gender</label>
+							<p>Female</p>
+						</div>
+					</div>
 
-                        <div class="info-item">
-                            <label>First Name</label>
-                            <p th:text="${customer != null ? customer.firstName : 'Not Available'}">
-                                Customer
-                            </p>
-                        </div>
 
-                        <div class="info-item">
-                            <label>Last Name</label>
-                            <p th:text="${customer != null ? customer.lastName : 'Not Available'}">
-                                Name
-                            </p>
-                        </div>
 
-                        <div class="info-item">
-                            <label>Date of Birth</label>
-                            <p th:text="${customer != null ? customer.dateOfBirth : 'Not Available'}">
-                                Not Available
-                            </p>
-                        </div>
+				</div>
 
-                        <div class="info-item">
-                            <label>Gender</label>
-                            <p th:text="${customer != null ? customer.gender : 'Not Available'}">
-                                Not Available
-                            </p>
-                        </div>
 
-                    </div>
+				<!-- Contact Information -->
+				<div class="info-card" id="contact-info">
 
-                </div>
+					<div class="card-heading">
 
+						<div>
+							<h2>Contact Information</h2>
+							<p>Your registered contact details.</p>
+						</div>
 
-                <!-- Contact Information -->
-                <div class="info-card" id="contact-info">
+					</div>
 
-                    <div class="card-heading">
+					<div class="info-grid">
+						<div class="info-item">
+							<label>Email Address</label>
+							<p th:text="${customer.email}">customer@example.com</p>
+						</div>
 
-                        <div>
-                            <h2>Contact Information</h2>
-                            <p>Your registered contact details.</p>
-                        </div>
+						<div class="info-item">
+							<label>Mobile Number</label>
+							<p>+91 9370506129</p>
+						</div>
+					</div>
 
-                    </div>
+				</div>
 
-                    <div class="info-grid">
 
-                        <div class="info-item">
-                            <label>Email Address</label>
-                            <p th:text="${customer != null ? customer.email : 'Not Available'}">
-                                customer@example.com
-                            </p>
-                        </div>
+				<!-- Account Information -->
+				<div class="info-card" id="account-info">
 
-                        <div class="info-item">
-                            <label>Mobile Number</label>
-                            <p th:text="${customer != null ? customer.phone : 'Not Available'}">
-                                Not Available
-                            </p>
-                        </div>
+					<div class="card-heading">
 
-                    </div>
+						<div>
+							<h2>Account Information</h2>
+							<p>Your ShopSphere account details.</p>
+						</div>
 
-                </div>
+					</div>
 
+					<div class="info-grid">
 
-                <!-- Account Information -->
-                <div class="info-card" id="account-info">
+						<div class="info-item">
+							<label>Account Type</label>
+							<p>Customer</p>
+						</div>
 
-                    <div class="card-heading">
+						<div class="info-item">
+							<label>Account Status</label> <span class="status-active">Active</span>
+						</div>
 
-                        <div>
-                            <h2>Account Information</h2>
-                            <p>Your ShopSphere account details.</p>
-                        </div>
+					</div>
 
-                    </div>
+				</div>
 
-                    <div class="info-grid">
 
-                        <div class="info-item">
-                            <label>Customer ID</label>
-                            <p th:text="${customer != null ? customer.id : 'Not Available'}">
-                                1001
-                            </p>
-                        </div>
+				<!-- Security Card -->
+				<div class="info-card security-card">
 
-                        <div class="info-item">
-                            <label>Account Type</label>
-                            <p>Customer</p>
-                        </div>
+					<div class="card-heading">
 
-                        <div class="info-item">
-                            <label>Account Status</label>
-                            <span class="status-active">Active</span>
-                        </div>
+						<div>
+							<h2>Account Security</h2>
+							<p>Keep your account safe and secure.</p>
+						</div>
 
-                    </div>
+					</div>
 
-                </div>
+					<div class="security-content">
 
+						<div>
+							<h3>Change Password</h3>
+							<p>Update your password regularly to protect your account.</p>
+						</div>
 
-                <!-- Security Card -->
-                <div class="info-card security-card">
+						<a th:href="@{/customer/change-password}" class="edit-btn">
+							Change Password </a>
 
-                    <div class="card-heading">
+					</div>
 
-                        <div>
-                            <h2>Account Security</h2>
-                            <p>Keep your account safe and secure.</p>
-                        </div>
+				</div>
 
-                    </div>
+			</div>
 
-                    <div class="security-content">
+		</div>
 
-                        <div>
-                            <h3>Change Password</h3>
-                            <p>
-                                Update your password regularly
-                                to protect your account.
-                            </p>
-                        </div>
+	</section>
 
-                        <a th:href="@{/customer/change-password}"
-                           class="edit-btn">
-                            Change Password
-                        </a>
 
-                    </div>
+	<!-- Benefits Section -->
+	<section class="benefits">
 
-                </div>
+		<div class="benefit-card">
+			<div class="benefit-icon">🚚</div>
+			<h3>Fast Delivery</h3>
+			<p>Convenient delivery for your shopping orders.</p>
+		</div>
 
-            </div>
+		<div class="benefit-card">
+			<div class="benefit-icon">🔒</div>
+			<h3>Secure Shopping</h3>
+			<p>Your account and shopping experience matter to us.</p>
+		</div>
 
-        </div>
+		<div class="benefit-card">
+			<div class="benefit-icon">⭐</div>
+			<h3>Quality Products</h3>
+			<p>Discover products across multiple categories.</p>
+		</div>
 
-    </section>
+	</section>
 
 
-    <!-- Benefits Section -->
-    <section class="benefits">
+	<!-- Footer -->
+	<footer>
 
-        <div class="benefit-card">
-            <div class="benefit-icon">🚚</div>
-            <h3>Fast Delivery</h3>
-            <p>Convenient delivery for your shopping orders.</p>
-        </div>
+		<p>© 2026 ShopSphere. All Rights Reserved.</p>
 
-        <div class="benefit-card">
-            <div class="benefit-icon">🔒</div>
-            <h3>Secure Shopping</h3>
-            <p>Your account and shopping experience matter to us.</p>
-        </div>
+		<p>Designed for a smarter shopping experience.</p>
 
-        <div class="benefit-card">
-            <div class="benefit-icon">⭐</div>
-            <h3>Quality Products</h3>
-            <p>Discover products across multiple categories.</p>
-        </div>
-
-    </section>
-
-
-    <!-- Footer -->
-    <footer>
-
-        <p>© 2026 ShopSphere. All Rights Reserved.</p>
-
-        <p>Designed for a smarter shopping experience.</p>
-
-    </footer>
+	</footer>
 
 </body>
 </html>

@@ -12,6 +12,8 @@ import com.ShopSphere.dto.RegistrationDto;
 import com.ShopSphere.entity.User;
 import com.ShopSphere.service.RegistrationService;
 
+import jakarta.validation.Valid;
+
 @Controller
 public class RegistrationController {
 
@@ -27,7 +29,7 @@ public class RegistrationController {
 	}
 
 	@PostMapping("/register-user")
-	public String registerUser(@ModelAttribute RegistrationDto dto, Model model) {
+	public String registerUser(@Valid @ModelAttribute RegistrationDto dto, Model model) {
 
 		try {
 			User user = service.registerUser(dto);

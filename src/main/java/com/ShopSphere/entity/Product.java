@@ -11,10 +11,12 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Transient;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,6 +30,7 @@ public class Product {
 	private Long productId;
 
 	@Column(nullable = false)
+	@NotBlank(message = "product name is required")
 	private String productName;
 
 	private String productDescription;
@@ -43,9 +46,10 @@ public class Product {
 
 	@Transient
 	private String categoryName;
-	
+
 	@Column
 	private boolean productStatus;
+
 
 	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
 	private ProductImage productImages;

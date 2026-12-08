@@ -69,7 +69,9 @@ public class ProductController {
 
 	@PostMapping("/save-product")
 	public String saveProduct(@ModelAttribute Product product, Model model) {
+
 		Product prod = service.saveProduct(product);
+
 		if (prod != null) {
 			model.addAttribute("success", "product saved successfully..");
 		} else {

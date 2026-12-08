@@ -1,10 +1,12 @@
 package com.ShopSphere.service;
 
+import java.awt.print.Pageable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import com.ShopSphere.entity.Category;
@@ -16,7 +18,7 @@ import jakarta.persistence.EntityNotFoundException;
 @Service
 public class ProductService {
 
-	private ProductRepository productRepository;
+	private static ProductRepository productRepository;
 	private CategoryService categoryservice;
 
 	public ProductService(ProductRepository productRepository, CategoryService categoryservice) {
@@ -24,10 +26,8 @@ public class ProductService {
 		this.categoryservice = categoryservice;
 	}
 
-	public List<Product> getAllProducts() {
-
-		return productRepository.findAll();
-
+	public static Page<Product> getAllProducts(Pageable pageable) {
+		return (Page<Product>) productRepository.findAll();
 	}
 
 	public long countAllProducts() {
@@ -74,6 +74,11 @@ public class ProductService {
 	public Product updateProduct(Product product) {
 
 		return productRepository.save(product);
+	}
+
+	public List<Product> getAllProducts() {
+		return productRepository.findAll();
+
 	}
 
 }

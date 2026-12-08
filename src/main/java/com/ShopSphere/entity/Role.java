@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +24,7 @@ public class Role {
 	private Long roleId;
 
 	@Column(nullable = false, unique = true)
+	@NotNull
 	private String roleName;
 
 	@ManyToMany(mappedBy = "roles")
